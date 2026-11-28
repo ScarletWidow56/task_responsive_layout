@@ -8,6 +8,9 @@
     --brick: #c83737;
     --white: #ffffff;
     --border: 1px solid #000;
+    --diamond-size: 80px;
+    --spacing: 16px;
+    --header-height: 45px;
 }
 
 /* baza */
@@ -24,7 +27,7 @@ body {
 
 body {
     display: grid;
-    grid-template-rows: 8vh minmax(0, 1fr);
+    grid-template-rows: var(--header-height) minmax(0, 1fr);
     height: 100vh;
     height: 100dvh;
     font-family: Arial, sans-serif;
@@ -44,8 +47,8 @@ body {
         "diamonds"
         "lines-and-circle"
         "panel";
-    gap: 3vmin;
-    padding: 3vmin;
+    gap: var(--spacing);
+    padding: var(--spacing);
     background: var(--green);
 }
 
@@ -57,21 +60,21 @@ body {
 
 .diamond {
     position: absolute;
-    width: 24vmin;
-    height: 24vmin;
+    width: var(--diamond-size);
+    height: var(--diamond-size);
     background: var(--red);
     border: var(--border);
     transform: rotate(45deg);
 }
 
 .diamond--top {
-    top: 8%;
-    left: 55%;
+    top: 5px;
+    left: 90px;
 }
 
 .diamond--bottom {
-    top: 35%;
-    left: 15%;
+    top: 75px;
+    left: 10px;
 }
 
 /* kreski i kolo */
