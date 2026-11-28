@@ -1,0 +1,152 @@
+/* kolory */
+:root {
+    --olive: #808000;
+    --green: #008000;
+    --red: #ff0000;
+    --blue: #0000ff;
+    --teal: #008080;
+    --brick: #c83737;
+    --white: #ffffff;
+    --border: 1px solid #000;
+}
+
+/* baza */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html,
+body {
+    overflow: hidden;  /* ukrycie paskow przewijania */
+}
+
+body {
+    display: grid;
+    grid-template-rows: 8vh minmax(0, 1fr);
+    height: 100vh;
+    height: 100dvh;
+    font-family: Arial, sans-serif;
+}
+
+.header {
+    background: var(--olive);
+    border-bottom: var(--border);
+}
+
+/* widok <583px */
+.stage {
+    display: grid;
+    grid-template-columns: 1fr;
+    grid-template-rows: 3fr 1fr 4fr;
+    grid-template-areas:
+        "diamonds"
+        "lines-and-circle"
+        "panel";
+    gap: 3vmin;
+    padding: 3vmin;
+    background: var(--green);
+}
+
+/* romby */
+.diamonds {
+    grid-area: diamonds;
+    position: relative;
+}
+
+.diamond {
+    position: absolute;
+    width: 24vmin;
+    height: 24vmin;
+    background: var(--red);
+    border: var(--border);
+    transform: rotate(45deg);
+}
+
+.diamond--top {
+    top: 8%;
+    left: 55%;
+}
+
+.diamond--bottom {
+    top: 35%;
+    left: 15%;
+}
+
+/* kreski i kolo */
+.lines-and-circle {
+    grid-area: lines-and-circle;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6%;
+}
+
+.lines {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2vmin;
+    width: 35%;
+}
+
+.line {
+    height: 1.2vmin;
+    background: var(--blue);
+    border: var(--border);
+}
+
+.circle {
+    height: 90%;
+    aspect-ratio: 1;
+    background: var(--teal);
+    border: var(--border);
+    border-radius: 50%;
+}
+
+/* panel ABC */
+.panel {
+    grid-area: panel;
+    width: 52%;
+    margin-left: 13%;
+    padding-top: 1em;
+    display: flex;
+    justify-content: center;
+    background: var(--blue);
+    border: var(--border);
+    font-size: 2rem;
+}
+
+/* widok 583px-900px */
+@media (min-width: 583px) {
+    .stage {
+        grid-template-columns: 1fr 28%;
+        grid-template-rows: 2fr 1fr;
+        grid-template-areas:
+            "diamonds panel"
+            "lines-and-circle panel";
+    }
+
+    .panel {
+        width: 100%;
+        margin-left: 0;
+        background: var(--brick);
+    }
+}
+
+/* widok >900px */
+@media (min-width: 901px) {
+    .stage {
+        grid-template-columns: 1fr 1fr 20%;
+        grid-template-rows: 1fr;
+        grid-template-areas: "diamonds lines-and-circle panel";
+    }
+
+    .circle {
+        height: 18%;
+    }
+
+    .panel {
+        background: var(--white);
+    }
+}
