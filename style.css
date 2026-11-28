@@ -42,7 +42,7 @@ body {
 .stage {
     display: grid;
     grid-template-columns: 1fr;
-    grid-template-rows: 3fr 1fr 4fr;
+    grid-template-rows: auto auto minmax(0, 1fr);
     grid-template-areas:
         "diamonds"
         "lines-and-circle"
@@ -56,6 +56,7 @@ body {
 .diamonds {
     grid-area: diamonds;
     position: relative;
+    height: 180px;
 }
 
 .diamond {
@@ -82,26 +83,27 @@ body {
     grid-area: lines-and-circle;
     display: flex;
     align-items: center;
-    justify-content: center;
-    gap: 6%;
+    justify-content: flex-start;
+    gap: 28px;
+    margin-top: 20px;
 }
 
 .lines {
     display: flex;
     flex-direction: column;
-    gap: 1.2vmin;
-    width: 35%;
+    gap: 14px;
 }
 
 .line {
-    height: 1.2vmin;
+    width: 85px;
+    height: 11px;
     background: var(--blue);
     border: var(--border);
 }
 
 .circle {
-    height: 90%;
-    aspect-ratio: 1;
+    width: 70px;
+    height: 70px;
     background: var(--teal);
     border: var(--border);
     border-radius: 50%;
@@ -124,10 +126,15 @@ body {
 @media (min-width: 583px) {
     .stage {
         grid-template-columns: 1fr 28%;
-        grid-template-rows: 2fr 1fr;
+        grid-template-rows: auto minmax(0, 1fr);
         grid-template-areas:
             "diamonds panel"
             "lines-and-circle panel";
+    }
+
+    /* grupa pod rombami */
+    .lines-and-circle {
+        align-self: start;
     }
 
     .panel {
@@ -140,13 +147,15 @@ body {
 /* widok >900px */
 @media (min-width: 901px) {
     .stage {
-        grid-template-columns: 1fr 1fr 20%;
+        grid-template-columns: 1fr 3fr 20%;
         grid-template-rows: 1fr;
         grid-template-areas: "diamonds lines-and-circle panel";
     }
 
-    .circle {
-        height: 18%;
+    .lines-and-circle {
+        align-self: start;
+        justify-content: center;
+        margin-top: 60px;
     }
 
     .panel {
