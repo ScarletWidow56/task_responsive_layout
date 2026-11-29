@@ -7,6 +7,7 @@
     --teal: #008080;
     --brick: #c83737;
     --white: #ffffff;
+    --yellow: #ffff00;
     --border: 1px solid #000;
     --diamond-size: 80px;
     --spacing: 16px;
@@ -170,7 +171,6 @@ body {
 }
 
 /* bardzo niskie okna: zmniejszenie zawartosci, zeby calosc miescila sie na ekranie */
-
 @media (max-height: 520px) { .stage { zoom: 0.8; } }
 @media (max-height: 400px) { .stage { zoom: 0.6; } }
 @media (max-height: 300px) { .stage { zoom: 0.45; } }
@@ -179,3 +179,36 @@ body {
 @media (max-height: 300px) { :root { --header-height: 25px; } }
 @media (max-height: 200px) { :root { --header-height: 15px; } }
 
+/* animacje */
+
+/* pulsowanie kola */
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50%      { transform: scale(1.08); }
+}
+
+/* kreski migaja niebieski-zolty */
+@keyframes blink {
+    0%, 100% { background: var(--blue); }
+    50%      { background: var(--yellow); }
+}
+
+.circle {
+    animation: pulse 2.5s ease-in-out infinite;
+}
+
+.line {
+    animation: blink 1s ease-in-out infinite;
+}
+
+.line:nth-child(2) {
+    animation-delay: 0.5s;  /* druga kreska miga na przemian z pierwsza */
+}
+
+/* wylaczenie animacji dla osob, ktore ograniczyly ruch w systemie */
+@media (prefers-reduced-motion: reduce) {
+    .circle,
+    .line {
+        animation: none;
+    }
+}
